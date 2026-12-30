@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T20:48:21Z",
+  "projects": [
+    {
+      "id": "dialbot",
+      "name": "Dial Bot",
+      "summary": "A meeting assistant shaped by a small product team.",
+      "counts": {
+        "total": 19,
+        "working": 10,
+        "open": 7,
+        "ready": 1,
+        "blocked": 1,
+        "done": 0
+      },
+      "tasks": [
+        {
+          "id": "meeting-journey",
+          "title": "Meeting journey",
+          "owner": "Amit",
+          "state": "working",
+          "focus": "Review the first-time attendee path in a real meeting.",
+          "detail": {
+            "stateDetail": "Working — host entry observed; attendee and spoken journey still need review.",
+            "nextProof": "Amit will review host and attendee flow and Bot motion on the combined build Jimut identifies; a full spoken exchange still needs a real-room test.",
+            "blocker": "The attendee review and full spoken exchange remain open.",
+            "evidence": "The host's saved choice brought a silent Bot into local rooms; a signed-out attendee saw the optional introduction.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "public-story",
+          "title": "Public story",
+          "owner": "Amit + Yacine",
+          "state": "open",
+          "focus": "Align the public story with the agreed meeting experience.",
+          "detail": {
+            "stateDetail": "Open — public wording still needs to match the agreed source-sharing rule.",
+            "nextProof": "Explain one shared Bot, meeting-shared sources for group questions, and speaker-owned sources for first-person requests; verify the published copy.",
+            "blocker": "Current copy still describes a narrower questioner-only rule.",
+            "evidence": "The sharing rule is documented, but the full participant connection is not implemented.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "attendee-introduction",
+          "title": "Attendee introduction",
+          "owner": "Jimut",
+          "state": "working",
+          "focus": "Verify the optional first-time introduction in a live join.",
+          "detail": {
+            "stateDetail": "Working — optional introduction observed; more attendee paths need review.",
+            "nextProof": "Jimut will prove trusted prejoin presence. Yacine will hand connection gaps to Vishal, whose Settings pickup needs confirmation. Then test real opt-in and revoke.",
+            "blocker": "Prejoin presence and per-person grants remain unproved. Settings connections are only a preview, and Vishal has not confirmed pickup.",
+            "evidence": "The optional in-room introduction was observed. Amit said the Connect screens do not work; Yacine agreed to document connection gaps.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "shared-integration",
+          "title": "Shared branch integration",
+          "owner": "Jimut",
+          "state": "working",
+          "focus": "Integrate reviewed PRs and verify the combined build.",
+          "detail": {
+            "stateDetail": "Working — Jimut is coordinating reviewed PRs into the shared branch; no combined build is verified.",
+            "nextProof": "Resolve overlap and review findings, integrate the tested slices, check the shared branch, then prove the combined flow in a real meeting.",
+            "blocker": "At the meeting, both PRs were unmerged and a connection review issue remained; a combined live test is still needed.",
+            "evidence": "Jimut agreed to coordinate the branches and tell the team which revision to pull. No merge was shown at the meeting.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "bot-presence",
+          "title": "Bot presence and motion",
+          "owner": "Amit",
+          "state": "ready",
+          "focus": "Review listening, thinking, and speaking in a real room.",
+          "detail": {
+            "stateDetail": "Ready for test — Listening seen live; other visual states await live review.",
+            "nextProof": "Review the Bot tile at both sizes and observe real Thinking and Speaking transitions.",
+            "blocker": "Visual acceptance and live speaking-state proof remain open.",
+            "evidence": "The solid Listening shape moved in a live room; other states have only code and preview checks.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "bot-joins",
+          "title": "Bot joins and stays present",
+          "owner": "Jimut",
+          "state": "working",
+          "focus": "Repeat host choice and Bot join across fresh rooms.",
+          "detail": {
+            "stateDetail": "Working — local Bot presence observed; broader reliability remains open.",
+            "nextProof": "Jimut will integrate the two PRs, identify a combined build, then repeat one-Bot join, Resume, reinvite, and attendee tests in a real room.",
+            "blocker": "The PRs remain unmerged. Resume and duplicate-reinvite guards have code tests but no live proof; room classification and spoken flow remain open.",
+            "evidence": "A four-person local room showed one silent Bot Listening; the draft PR has tested guards, but those guards were not active in that room.",
+            "codeActivity": "Latest mapped push touched 2 matching files.",
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "host-controls",
+          "title": "Host controls",
+          "owner": "Jimut",
+          "state": "working",
+          "focus": "Verify invite, pause, resume, and remove.",
+          "detail": {
+            "stateDetail": "Working — simpler copy passes isolated checks; active integration open.",
+            "nextProof": "Integrate the simpler idle label and verify invite, pause, resume, remove, and Explore.",
+            "blocker": "The isolated copy change is not yet integrated; loading and full-screen speed remain unverified.",
+            "evidence": "Focused Settings and host-control checks passed in an isolated build.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "meeting-identity",
+          "title": "Meeting identity",
+          "owner": "Jimut",
+          "state": "working",
+          "focus": "Check room labels with different participants.",
+          "detail": {
+            "stateDetail": "Working — incorrect External label reproduced; correction open.",
+            "nextProof": "Show that a host plus Bot remains Internal while a real outside attendee changes the room to External.",
+            "blocker": "Room classification still needs implementation and live verification.",
+            "evidence": "The room label behaved incorrectly during a local review.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "questions-and-answers",
+          "title": "Questions and answers",
+          "owner": "Yacine",
+          "state": "working",
+          "focus": "Prove a grounded answer and follow-up.",
+          "detail": {
+            "stateDetail": "Working — local helpers exist; full live proof open.",
+            "nextProof": "Yacine will run a two-person meeting with trusted attribution, a sourced spoken answer, timer acknowledgement, and repeated timing.",
+            "blocker": "A complete two-person answer, action confirmation, and measured voice response are unproved. The prototype brain runs client-side.",
+            "evidence": "Yacine demonstrated beta generic and Jira questions plus timer start and stop; the client-side prototype is not a merged backend flow.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "shared-context",
+          "title": "Shared and personal context",
+          "owner": "Yacine + Jimut",
+          "state": "open",
+          "focus": "Check group and personal questions use intended context.",
+          "detail": {
+            "stateDetail": "Open — multi-person source routing is not yet available.",
+            "nextProof": "Test two active person-owned grants: group questions use permitted room-shared sources, while first-person questions use the speaker’s own.",
+            "blocker": "Meeting-shared behavior awaits multi-person implementation.",
+            "evidence": "The team agreed on one Bot with person-owned connections; the beta demo did not prove two-person sharing.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "assistant-connections",
+          "title": "Source connections",
+          "owner": "Yacine",
+          "state": "working",
+          "focus": "Document working source connections and backend gaps.",
+          "detail": {
+            "stateDetail": "Working — beta Jira access was shown; Dialpad MCP was reported, while Glean and Calendar remain open.",
+            "nextProof": "Yacine will document working and blocked connections for Vishal and define with Jimut how connection and Bot processing move to the backend.",
+            "blocker": "Glean and Calendar paths, backend-held access, and Vishal’s Settings pickup remain unresolved.",
+            "evidence": "Yacine showed Jira access and reported Dialpad MCP progress in the beta demo; these are prototype findings.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "settings-connections",
+          "title": "Settings and Meetings connections",
+          "owner": "Vishal",
+          "state": "open",
+          "focus": "Confirm the proposed Settings pickup and prove real source sharing.",
+          "detail": {
+            "stateDetail": "Open — Vishal’s Settings and Meetings connection pickup is proposed, pending his confirmation.",
+            "nextProof": "After Jimut points Vishal to the combined branch and Yacine shares connection gaps, confirm scope and demonstrate real participant source sharing.",
+            "blocker": "Vishal has not accepted the work. The Meetings connection route and backend grant path need confirmation; Glean and Calendar remain open.",
+            "evidence": "Amit proposed the Settings and Meetings MCP work for Vishal; Jimut and Yacine agreed to support the handoff. Current controls remain previews.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "source-controls",
+          "title": "Participant source controls",
+          "owner": "Jimut",
+          "state": "open",
+          "focus": "Prove opt-in and revoke in a real meeting.",
+          "detail": {
+            "stateDetail": "Open — participant sharing and revocation need end-to-end work.",
+            "nextProof": "Jimut will name the backend implementer, then prove a person-bound grant, opt-out, and revoke. Yacine will document the retrieval contract.",
+            "blocker": "The beta brain runs in the client; backend access and enforceable person-bound grants are not yet built.",
+            "evidence": "The team identified the client-side gap. Settings Connect remains a preview without a verified real grant.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "speaker-attribution",
+          "title": "Speaker attribution",
+          "owner": "Vishal",
+          "state": "working",
+          "focus": "Test two-person question capture.",
+          "detail": {
+            "stateDetail": "Working — mixed audio exists; trusted two-person proof open.",
+            "nextProof": "Capture complete questions from two people with trusted speaker identity.",
+            "blocker": "Two-person speaker attribution remains unproven.",
+            "evidence": "Mixed room audio was exercised; attribution proof is pending.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "voice-playback",
+          "title": "Voice playback",
+          "owner": "Vishal",
+          "state": "working",
+          "focus": "Prove complete audio and interruption.",
+          "detail": {
+            "stateDetail": "Working — placeholder speech exists; managed voice proof open.",
+            "nextProof": "Demonstrate complete speech, interruption, and an approved natural voice in a real room.",
+            "blocker": "No approved managed voice connection is configured yet.",
+            "evidence": "The current voice is a placeholder; adapter contract checks used mocks.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "audio-reliability",
+          "title": "Audio reliability",
+          "owner": "Vishal",
+          "state": "open",
+          "focus": "Verify quiet join and clean playback.",
+          "detail": {
+            "stateDetail": "Open — repeating noise heard live; cause unknown.",
+            "nextProof": "Isolate and fix the tapping, then prove quiet join, pause without disconnect, and clean answer audio.",
+            "blocker": "The cause of the repeated tapping has not been isolated.",
+            "evidence": "The noise was heard live; stopping the local companion silenced it but also removed the Bot.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "sharing",
+          "title": "Sharing",
+          "owner": "Jimut",
+          "state": "blocked",
+          "focus": "Confirm a safe delivery experience.",
+          "detail": {
+            "stateDetail": "Blocked — recipient-scoped delivery is not proven.",
+            "nextProof": "Verify recipient-specific link delivery and what a later joiner can see.",
+            "blocker": "Recipient-specific delivery has not passed review.",
+            "evidence": "Link sharing remains limited while its audience is checked.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "meeting-controls",
+          "title": "Meeting controls",
+          "owner": "Amit + Jimut",
+          "state": "open",
+          "focus": "Review notice and retention experience.",
+          "detail": {
+            "stateDetail": "Open — retention, notice, and action enforcement need decisions and proof.",
+            "nextProof": "Amit will decide notice and retention behavior; Jimut will verify timer authority and acknowledgement, plus owner confirmation for consequential account actions.",
+            "blocker": "The participant notice and after-meeting controls still need product decisions and proof.",
+            "evidence": "Yacine demonstrated beta timer start and stop, but owner confirmation and server enforcement are unverified.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "team-runtime",
+          "title": "Team-ready runtime",
+          "owner": "Jimut",
+          "state": "open",
+          "focus": "Prove operation beyond one local machine.",
+          "detail": {
+            "stateDetail": "Open — team-ready hosted operation remains to be proved.",
+            "nextProof": "Demonstrate a team-ready hosted setup beyond one local machine.",
+            "blocker": "A shared hosted setup is not available yet.",
+            "evidence": "The current version runs locally.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        }
+      ],
+      "qa": {
+        "available": true,
+        "passed": 2,
+        "failed": 1,
+        "notRun": 6,
+        "generatedAt": "2026-11-18T20:48:13Z",
+        "scenarios": [
+          {
+            "id": "host-autojoin",
+            "title": "Host auto-invite",
+            "owner": "Jimut",
+            "status": "fail",
+            "detail": "Checks the host auto-invite code path; live behavior is reviewed separately."
+          },
+          {
+            "id": "attendee-introduction",
+            "title": "First-time attendee introduction",
+            "owner": "Jimut",
+            "status": "notRun",
+            "detail": "Covers the optional first-time attendee introduction."
+          },
+          {
+            "id": "bot-visual",
+            "title": "Bot identity rendering",
+            "owner": "Amit",
+            "status": "notRun",
+            "detail": "Covers the Bot tile; live state transitions need separate review."
+          },
+          {
+            "id": "audio-and-pause",
+            "title": "Guest audio and pause",
+            "owner": "Vishal",
+            "status": "pass",
+            "detail": "Covers audio and pause code paths; live playback needs separate review."
+          },
+          {
+            "id": "source-and-service-policy",
+            "title": "Source and service policy",
+            "owner": "Yacine + Jimut",
+            "status": "pass",
+            "detail": "Covers read-source policy code paths; multi-person use needs separate review."
+          },
+          {
+            "id": "internal-classification",
+            "title": "Internal meeting classification",
+            "owner": "Jimut",
+            "status": "notRun",
+            "detail": "Covers room classification when Bot joins."
+          },
+          {
+            "id": "provider-grants",
+            "title": "Participant source grants",
+            "owner": "Jimut",
+            "status": "notRun",
+            "detail": "Covers participant choices for meeting-shared sources."
+          },
+          {
+            "id": "private-links",
+            "title": "Links to intended recipients",
+            "owner": "Jimut",
+            "status": "notRun",
+            "detail": "Covers delivery of links to intended recipients."
+          },
+          {
+            "id": "spoken-answer",
+            "title": "Attributed spoken answer",
+            "owner": "Yacine",
+            "status": "notRun",
+            "detail": "Covers a complete attributed spoken response."
+          }
+        ]
+      },
+      "activity": [
+        {
+          "id": "qa-run",
+          "text": "QA checked 2026-11-18T20:48:13Z: 2 passed, 1 failed, 6 not run."
+        },
+        {
+          "id": "team-integration",
+          "text": "17 Nov 2026: Team handoff recorded. Jimut coordinates integration; Vishal's Settings pickup remains proposed."
+        },
+        {
+          "id": "bot-joins",
+          "text": "Bot joins and stays present: Latest mapped push touched 2 matching files."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "host-choice",
+          "title": "One visible Bot",
+          "detail": "The host decides whether Bot joins; attendee setup is optional.",
+          "reviewPending": false
+        },
+        {
+          "id": "personal-sources",
+          "title": "Each person chooses sources",
+          "detail": "Participants choose meeting-shared sources and can turn sharing off.",
+          "reviewPending": false
+        },
+        {
+          "id": "question-routing",
+          "title": "Group and first-person questions",
+          "detail": "Group questions may use active shared sources; first-person questions stay with the speaker.",
+          "reviewPending": false
+        },
+        {
+          "id": "answer-approval",
+          "title": "Read answers and actions",
+          "detail": "Read answers need no per-answer host approval; account actions require owner confirmation.",
+          "reviewPending": false
+        },
+        {
+          "id": "optional-intro",
+          "title": "Optional attendee introduction",
+          "detail": "The first-time introduction cannot block joining.",
+          "reviewPending": false
+        },
+        {
+          "id": "event-motion",
+          "title": "Truthful Bot motion",
+          "detail": "Listening, Thinking, and Speaking visuals must follow actual events.",
+          "reviewPending": false
+        },
+        {
+          "id": "one-brain",
+          "title": "One Bot, personal connections",
+          "detail": "A meeting has one Dial Bot. Each person can connect their own sources to it and choose what to share with the room.",
+          "reviewPending": false
+        },
+        {
+          "id": "team-integration",
+          "title": "Shared branch handoff",
+          "detail": "Jimut coordinates reviewed PR integration; Yacine documents connection gaps for Vishal's proposed Settings pickup.",
+          "reviewPending": false
+        }
+      ],
+      "recentDecisions": [
+        {
+          "id": "one-brain",
+          "text": "A meeting has one Dial Bot. Each person can connect their own sources to it and choose what to share with the room."
+        },
+        {
+          "id": "team-integration",
+          "text": "Jimut coordinates reviewed PR integration; Yacine documents connection gaps for Vishal's proposed Settings pickup."
+        }
+      ]
+    },
+    {
+      "id": "workloop",
+      "name": "Workloop",
+      "summary": "Plan and QA tools built while making Dial Bot.",
+      "counts": {
+        "total": 5,
+        "working": 3,
+        "open": 1,
+        "ready": 0,
+        "blocked": 0,
+        "done": 1
+      },
+      "tasks": [
+        {
+          "id": "plan-activity",
+          "title": "Automatic plan activity",
+          "owner": "Jimut",
+          "state": "done",
+          "focus": "Check that a push updates the plan.",
+          "detail": {
+            "stateDetail": "Done — live pushes updated mapped plan activity.",
+            "nextProof": "For later pushes, confirm the workflow stays green and matching activity appears beside the task.",
+            "blocker": "No current code-activity blocker; product acceptance remains a separate decision.",
+            "evidence": "Live workflow runs created automatic plan updates without marking work Done.",
+            "codeActivity": "Latest mapped push touched 2 matching files.",
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "public-setup",
+          "title": "Public introduction and setup",
+          "owner": "Amit + Joshua",
+          "state": "working",
+          "focus": "Have another team follow setup unaided.",
+          "detail": {
+            "stateDetail": "Working — public setup is live; independent adoption review open.",
+            "nextProof": "Have another team follow the public setup unaided and review the resulting experience.",
+            "blocker": "One controlled adoption does not prove universal self-service setup.",
+            "evidence": "The combined site is live and its desktop, mobile, and reduced-motion layouts were checked.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "reusable-install",
+          "title": "Reusable installation",
+          "owner": "Yacine",
+          "state": "working",
+          "focus": "Prove installation and the first push in a new project.",
+          "detail": {
+            "stateDetail": "Working — one separate repository passed live setup tests.",
+            "nextProof": "Have an unrelated team provide its task map, install the package, and verify its first push.",
+            "blocker": "Each new team must supply a task map and repository workflow permissions.",
+            "evidence": "Two pushes in a separate adoption repository triggered plan and QA workflows without false Done.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "qa-checks",
+          "title": "QA checks",
+          "owner": "Vishal",
+          "state": "working",
+          "focus": "Review scenario coverage and the latest report.",
+          "detail": {
+            "stateDetail": "Working — the runner is live; scenario coverage needs review.",
+            "nextProof": "Repair the failing host test, rerun QA, and keep unverified live cases visible.",
+            "blocker": "Scenario coverage and live verification remain open.",
+            "evidence": "The mapped runner keeps pass, fail, and not-run outcomes distinct.",
+            "codeActivity": "Latest mapped push touched 1 matching file.",
+            "reviewPending": []
+          }
+        },
+        {
+          "id": "verified-completion",
+          "title": "Evidence-backed completion",
+          "owner": "Yacine",
+          "state": "open",
+          "focus": "Prove verified tasks become Done without board edits.",
+          "detail": {
+            "stateDetail": "Open — evidence-backed automatic Done is not implemented.",
+            "nextProof": "Prove that complete task-specific evidence moves a task to Done while weak or stale proof does not.",
+            "blocker": "The workflow has no validated acceptance record or automatic Done transition yet.",
+            "evidence": "Pushes can update activity and Open to Working; an owner and their coding agent still record verified Done.",
+            "codeActivity": null,
+            "reviewPending": []
+          }
+        }
+      ],
+      "qa": {
+        "available": false
+      },
+      "activity": [
+        {
+          "id": "plan-activity",
+          "text": "Automatic plan activity: Latest mapped push touched 2 matching files."
+        },
+        {
+          "id": "qa-checks",
+          "text": "QA checks: Latest mapped push touched 1 matching file."
+        }
+      ],
+      "decisions": [
+        {
+          "id": "mapped-pushes",
+          "title": "Mapped push activity",
+          "detail": "Code pushes record activity and may move Open work to Working; Done still needs evidence.",
+          "reviewPending": false
+        },
+        {
+          "id": "honest-qa",
+          "title": "Honest QA outcomes",
+          "detail": "Pass, fail, and not-run remain distinct; code checks do not replace live acceptance.",
+          "reviewPending": false
+        },
+        {
+          "id": "shared-plan",
+          "title": "Shared project context",
+          "detail": "The plan keeps owners, progress, decisions, and proof visible across builders.",
+          "reviewPending": false
+        }
+      ],
+      "recentDecisions": [
+        {
+          "id": "honest-qa",
+          "text": "Pass, fail, and not-run remain distinct; code checks do not replace live acceptance."
+        },
+        {
+          "id": "shared-plan",
+          "text": "The plan keeps owners, progress, decisions, and proof visible across builders."
+        }
+      ]
+    }
+  ]
+}

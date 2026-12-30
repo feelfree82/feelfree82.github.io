@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marshall Norman — Dialpad 2021–2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --paper:   #f0e8d2;
+      --paper2:  #e8dab8;
+      --ink:     #181008;
+      --mid:     #4a3a24;
+      --muted:   #8a7858;
+      --red:     #a81818;
+      --warm:    #b87820;
+      --border:  rgba(24,16,8,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 1000;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── PROGRESS NAV ─── */
+    .progress-nav {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      mix-blend-mode: multiply;
+    }
+
+    .pn-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .pn-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateX(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .pn-item:hover .pn-label,
+    .pn-item.active .pn-label { opacity: 1; transform: translateX(0); }
+
+    .pn-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(24,16,8,0.2);
+      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+      flex-shrink: 0;
+    }
+
+    .pn-item.active .pn-dot {
+      background: var(--red);
+      transform: scale(1.6);
+    }
+
+    @media (max-width: 768px) { .progress-nav { display: none; } }
+
+    /* ── COVER ─── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 72px 64px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cover-bg {
+      position: absolute; inset: 0;
+      background: var(--ink);
+    }
+
+    .cover-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      filter: sepia(15%) contrast(1.1);
+    }
+
+    .cover-content { position: relative; z-index: 2; }
+
+    .cover-was-here {
+      font-family: 'Lora', serif;
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-style: italic;
+      color: rgba(240,232,210,0.65);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .cover-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(88px, 18vw, 240px);
+      font-weight: 900;
+      line-height: 0.85;
+      color: var(--paper);
+      letter-spacing: -3px;
+    }
+
+    .cover-name em { color: #d44040; font-style: normal; }
+
+    .cover-bottom {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(240,232,210,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+    }
+
+    .cover-years {
+      font-family: 'Lora', serif;
+      font-size: clamp(18px, 2vw, 22px);
+      font-style: italic;
+      color: rgba(240,232,210,0.88);
+      line-height: 1.6;
+    }
+
+    .cover-years strong { font-style: normal; color: #ffffff; }
+
+    .cover-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(240,232,210,0.35);
+      text-align: right;
+    }
+
+    /* ── BRIDGE ─── */
+    .bridge {
+      padding: 88px 64px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .bridge p {
+      font-family: 'Lora', serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-style: italic;
+      color: var(--mid);
+      line-height: 1.75;
+      max-width: 700px;
+    }
+
+    .bridge p strong { font-style: normal; color: var(--ink); font-weight: 600; }
+
+    /* ── SHARED LAYOUT ─── */
+    .sec-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 72px 48px;
+    }
+
+    .sec-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── TIMELINE ─── */
+    .era {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0 32px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .era:last-child { border-bottom: none; }
+
+    .era-year {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: rgba(24,16,8,0.12);
+      line-height: 1;
+      padding-top: 4px;
+    }
+
+    .era-chapter {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .era-lead {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .era-proof {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .era-proof strong { color: var(--mid); font-weight: 600; }
+
+    .era-note {
+      margin-top: 14px;
+      font-family: 'Lora', serif;
+      font-size: 17px;
+      font-style: italic;
+      color: rgba(24,16,8,0.45);
+      line-height: 1.65;
+    }
+
+    /* ── METHOD ─── */
+    .method-section {
+      background: var(--paper2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 72px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .method-left {}
+
+    .method-head {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -1px;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .method-head em { color: var(--red); font-style: normal; }
+
+    .method-lead {
+      font-family: 'Lora', serif;
+      font-size: 19px;
+      font-style: italic;
+      color: var(--mid);
+      line-height: 1.75;
+    }
+
+    .method-right { padding-top: 8px; }
+
+    .method-point {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--mid);
+      line-height: 1.65;
+    }
+
+    .method-point:last-child { border-bottom: none; }
+    .method-point strong { color: var(--ink); font-weight: 600; }
+
+    /* ── PROVING GROUND ─── */
+    .pg-section {
+      background: var(--ink);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 96px 48px;
+    }
+
+    .pg-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .pg-big-line {
+      font-family: 'Lora', serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-style: italic;
+      color: rgba(240,232,210,0.75);
+      line-height: 1.4;
+      margin-bottom: 40px;
+    }
+
+    .pg-big-line em {
+      display: block;
+      font-size: clamp(36px, 5.5vw, 64px);
+      font-style: italic;
+      color: var(--paper);
+      line-height: 1.2;
+      margin-top: 8px;
+    }
+
+    .pg-body-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(240,232,210,0.6);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .pg-body-text strong { color: rgba(240,232,210,0.9); font-weight: 600; }
+
+    .pg-numbers {
+      display: flex;
+      gap: 40px;
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(240,232,210,0.1);
+      flex-wrap: wrap;
+    }
+
+    .pg-num {}
+
+    .pg-num-n {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--warm);
+      line-height: 1;
+    }
+
+    .pg-num-l {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(240,232,210,0.35);
+      margin-top: 6px;
+    }
+
+    /* ── RECOGNITION ─── */
+    .recognition {
+      background: var(--paper2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .recognition-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 48px 0;
+    }
+
+    .awards-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .award-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .award-item img { width: 68px; height: 68px; object-fit: contain; }
+
+    .award-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .award-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* ── STICKER CAROUSEL ─── */
+    .sticker-carousel {
+      overflow: hidden;
+      padding: 28px 0;
+      background: var(--paper2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sticker-track {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      width: max-content;
+      animation: ticker 40s linear infinite;
+    }
+
+    .sticker-carousel:hover .sticker-track { animation-play-state: paused; }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .sticker-track img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      opacity: 0.8;
+      transition: opacity 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .sticker-track img:hover { opacity: 1; transform: scale(1.15); }
+
+    /* ── HERO QUOTES ─── */
+    .hero-quote {
+      padding: 100px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50vh;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-quote:nth-child(even) { background: var(--paper2); }
+
+    .hq-inner {
+      max-width: 680px;
+      text-align: center;
+    }
+
+    .hq-text {
+      font-family: 'Lora', serif;
+      font-size: clamp(26px, 3.5vw, 44px);
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .hq-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── PHOTO BREAK ─── */
+    .photo-break {
+      width: 100%;
+      height: 65vh;
+      background-image: url('m4.jpg');
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── QUOTE WALL ─── */
+    .quote-wall {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .voice-grid {
+      columns: 2;
+      column-gap: 40px;
+    }
+
+    .voice {
+      break-inside: avoid;
+      margin-bottom: 32px;
+    }
+
+    .v-text {
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--mid);
+      line-height: 1.45;
+    }
+
+    .v-big .v-text { font-size: 36px; font-weight: 600; color: var(--ink); }
+
+    .v-name {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── FUNNY GRIEF ─── */
+    .funny-section {
+      background: var(--paper2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .funny-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 72px 48px;
+    }
+
+    .funny-intro {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+
+    .funny-quote {
+      margin-bottom: 40px;
+    }
+
+    .fq-text {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .fq-name {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── PERSONAL ─── */
+    .personal-section { border-bottom: 1px solid var(--border); }
+
+    .personal-intro {
+      font-family: 'Lora', serif;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-style: italic;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 56px;
+      max-width: 600px;
+    }
+
+    .personal-photo {
+      float: right;
+      width: 42%;
+      margin: 0 0 32px 40px;
+    }
+
+    .personal-photo img {
+      width: 100%;
+      display: block;
+      box-shadow: 0 8px 32px rgba(24,16,8,0.18);
+    }
+
+    /* ── TREE FROG ─── */
+    .tree-frog {
+      padding: 72px 0;
+      clear: both;
+      border-top: 1px solid var(--border);
+    }
+
+    .frog-line {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: 0.5px;
+      display: block;
+    }
+
+    .frog-line.quiet {
+      font-family: 'Lora', serif;
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .frog-punch {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px, 7vw, 88px);
+      font-weight: 900;
+      color: var(--red);
+      margin-top: 12px;
+      letter-spacing: -1px;
+    }
+
+    /* ── PERSONAL DETAILS ─── */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 56px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .detail-row:nth-child(odd) { padding-right: 48px; border-right: 1px solid var(--border); }
+    .detail-row:nth-child(even) { padding-left: 48px; }
+
+    .detail-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .detail-val {
+      font-size: 16px;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    .detail-val a { color: var(--warm); text-decoration: none; }
+    .detail-val a:hover { text-decoration: underline; }
+
+    /* ── FINAL LETTER ─── */
+    .final-letter {
+      background: var(--ink);
+      border-top: 1px solid var(--border);
+      padding: 100px 48px;
+    }
+
+    .letter-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .letter-line {
+      display: block;
+      font-family: 'Lora', serif;
+      font-size: clamp(22px, 3vw, 34px);
+      color: rgba(240,232,210,0.88);
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .letter-line.dim { color: rgba(240,232,210,0.45); }
+    .letter-line.strong { color: #ffffff; font-weight: 600; font-style: italic; }
+    .letter-line.gap { margin-bottom: 36px; }
+    .letter-line.final {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 900;
+      color: var(--paper);
+      letter-spacing: 1px;
+      margin-top: 40px;
+      font-style: normal;
+    }
+    .letter-line.final em { color: #d44040; font-style: normal; }
+
+    /* ── CLOSE ─── */
+    .close-section {
+      background: var(--ink);
+      padding: 80px 48px;
+      text-align: center;
+      border-top: 1px solid rgba(240,232,210,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .close-section::before {
+      content: 'MN';
+      position: absolute;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 420px;
+      font-weight: 900;
+      color: rgba(240,232,210,0.025);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+      letter-spacing: -12px;
+    }
+
+    .close-inner { position: relative; max-width: 480px; margin: 0 auto; }
+
+    .contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(240,232,210,0.3);
+    }
+
+    .contacts a { color: var(--warm); text-decoration: none; }
+    .contacts a:hover { color: var(--paper); }
+
+    .stamp {
+      margin-top: 40px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(240,232,210,0.1);
+    }
+
+    /* ── SIGNATURES ─── */
+    .sigs-section {
+      padding: 72px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .sigs-with-love {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--mid);
+      margin-bottom: 32px;
+    }
+
+    .sig-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 20px;
+    }
+
+    .sig {
+      font-family: 'Caveat', cursive;
+      font-size: 23px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.7;
+      cursor: default;
+      transition: color 0.2s;
+    }
+
+    .sig:hover { color: var(--red); }
+
+    /* ── TOMORROW ─── */
+    .tomorrow-section {
+      background: var(--ink);
+      border-top: none;
+    }
+
+    .tomorrow-inner {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 140px 48px 160px;
+      text-align: left;
+    }
+
+    .tmr-block {
+      margin-bottom: 88px;
+    }
+
+    .tmr-block.pause-before {
+      margin-top: 140px;
+      margin-bottom: 140px;
+    }
+
+    .tmr-block.pause-after {
+      margin-bottom: 140px;
+    }
+
+    .tmr-line {
+      display: block;
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: rgba(240,232,210,0.6);
+      line-height: 1.85;
+    }
+
+    .tmr-line.head {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 900;
+      font-style: normal;
+      color: var(--paper);
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 0;
+    }
+
+    .tmr-line.remember {
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-style: italic;
+      color: var(--paper);
+      font-weight: 600;
+    }
+
+    .tmr-line.strong {
+      color: rgba(240,232,210,0.9);
+    }
+
+    .tmr-line.closer {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px, 7vw, 88px);
+      font-style: normal;
+      font-weight: 900;
+      color: var(--paper);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-top: 8px;
+    }
+
+    /* ── RESPONSIVE ─── */
+    @media (max-width: 700px) {
+      .cover, .bridge, .sec-wrap, .funny-inner, .recognition-inner,
+      .pg-section, .final-letter, .close-section, .sigs-section { padding-left: 28px; padding-right: 28px; }
+      .method-inner { grid-template-columns: 1fr; gap: 32px; }
+      .era { grid-template-columns: 72px 1fr; gap: 0 20px; }
+      .hero-quote { padding: 64px 28px; }
+      .voice-grid { columns: 1; }
+      .details-grid { grid-template-columns: 1fr; }
+      .detail-row:nth-child(odd) { border-right: none; padding-right: 0; }
+      .detail-row:nth-child(even) { padding-left: 0; }
+      .personal-photo { float: none; width: 100%; margin: 0 0 32px; }
+      .bridge { padding: 64px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── PROGRESS NAV ── -->
+<nav class="progress-nav">
+  <a class="pn-item" href="#work">
+    <span class="pn-label">The Work</span><span class="pn-dot"></span>
+  </a>
+  <a class="pn-item" href="#method">
+    <span class="pn-label">How He Worked</span><span class="pn-dot"></span>
+  </a>
+  <a class="pn-item" href="#proving">
+    <span class="pn-label">Proving Ground</span><span class="pn-dot"></span>
+  </a>
+  <a class="pn-item" href="#voices">
+    <span class="pn-label">What People Said</span><span class="pn-dot"></span>
+  </a>
+  <a class="pn-item" href="#person">
+    <span class="pn-label">Beyond Work</span><span class="pn-dot"></span>
+  </a>
+  <a class="pn-item" href="#goodbye">
+    <span class="pn-label">Goodbye</span><span class="pn-dot"></span>
+  </a>
+</nav>
+
+<!-- ── COVER ── -->
+<section id="intro">
+  <div class="cover">
+    <div class="cover-bg"><img src="m5.jpg" alt=""></div>
+    <div class="cover-content">
+      <span class="cover-was-here cover-anim-1">Marshall was here.</span>
+      <h1 class="cover-name cover-anim-2">Marshall<br><em>Norman</em></h1>
+      <div class="cover-bottom cover-anim-3">
+        <p class="cover-years">
+          <strong>Five years.</strong> Every era Dialpad had.
+        </p>
+        <p class="cover-meta">Staff Product Designer &nbsp; 2021 – 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BRIDGE ── -->
+<div class="bridge">
+  <p>Some people leave behind files. Marshall leaves behind <strong>patterns, prototypes, decisions, inside jokes,</strong> and a lot of people who are pretending to be normal about this.</p>
+</div>
+
+<!-- ── TIMELINE ── -->
+<section id="work" data-chapter="The Work">
+  <div style="border-bottom: 1px solid var(--border);">
+    <div class="sec-wrap" style="padding-bottom: 0;">
+      <p class="sec-label">Five years of work</p>
+
+      <div class="era">
+        <div class="era-year">2021</div>
+        <div>
+          <p class="era-chapter">He started by making things easier to understand.</p>
+          <p class="era-lead">Notifications. Context menus. The invisible stuff that makes software feel considered.</p>
+          <p class="era-proof">Authored the <strong>in-app notifications framework</strong> — the taxonomy that shaped cross-product consistency. Documented how the design team actually worked. Dug into Voice Intelligence: RTA card creation, muted RTAs, action item completion.</p>
+          <p class="era-note">He made things better before anyone knew they needed to be.</p>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">2022</div>
+        <div>
+          <p class="era-chapter">He went looking for what was broken.</p>
+          <p class="era-lead">Visual audit. Hackathon. Voice Intelligence details. He kept finding the things nobody had time to fix — and fixing them.</p>
+          <p class="era-proof">Led the <strong>Right Click Contextual Menu hackathon</strong>. Ran the Dialpad visual audit backlog. Kept improving transcript and RTA behavior while most people were sprinting elsewhere.</p>
+          <p class="era-note">The kind of work that holds a product together but never makes the changelog headline.</p>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">2023</div>
+        <div>
+          <p class="era-chapter">He helped AI speak more languages.</p>
+          <p class="era-lead">Not just technically. Product-wise. Human-wise.</p>
+          <p class="era-proof">Design owner on <strong>AI features in different languages</strong> — RTAs, Custom Moments, Playbooks, Company Dictionary. Solved the hard question nobody had properly answered: where should language settings live, who controls them, and what breaks when the answer is vague?</p>
+          <p class="era-note">He thought about the person on the other end of the setting.</p>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">2024</div>
+        <div>
+          <p class="era-chapter">He made AI output actually usable.</p>
+          <p class="era-lead">The gap between "AI generated this" and "I know what to do with this" — he closed it.</p>
+          <p class="era-proof"><strong>AI recap UX end-to-end.</strong> Calendar events from AI action items. Feedback button behavior across hover, tap, and selected states on web and mobile. The kind of design work that gets overlooked and matters more than anything.</p>
+          <p class="era-note">He turned AI output into product moments.</p>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">2025</div>
+        <div>
+          <p class="era-chapter">He became a launch machine.</p>
+          <p class="era-lead">When something needed to be both right and out the door, they called Marshall.</p>
+          <p class="era-proof">Design DRI on a <strong>spring launch covering 40 features.</strong> Owned AI language expansion, RTAs for DPM, and the <strong>FY26 rebrand</strong>. Co-led design alongside Ted Goas across the whole effort.</p>
+          <p class="era-note">He made the hard deadlines feel possible.</p>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">2026</div>
+        <div>
+          <p class="era-chapter">He helped Dialpad believe in Agentic.</p>
+          <p class="era-lead">Sole designer. 50-person task force. No map. No existing patterns.</p>
+          <p class="era-proof">Led the full Agentic product design experience — Studio, E2E prototype, visual builder, navigation. Ran DAART design checkins. Presented proof-of-concept work to leadership. Helped the org turn Agentic from a <strong>collection of features into a coherent narrative.</strong></p>
+          <p class="era-note">He was the design through-line for the biggest bet Dialpad made.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── METHOD ── -->
+<section id="method" data-chapter="How He Worked">
+  <div class="method-section">
+    <div class="method-inner">
+      <div class="method-left">
+        <h2 class="method-head">He worked<br>the whole<br><em>problem.</em></h2>
+        <p class="method-lead">Before he made anything, he understood it. Research, FigJam, customer interviews, workflow mapping — Marshall thought in systems. He knew what problem actually needed solving before anyone picked up a design tool.</p>
+      </div>
+      <div class="method-right">
+        <div class="method-point">He <strong>researched before he designed.</strong> Customer interviews, FigJam workshops, workflow mapping — he did the upstream thinking so the downstream work had something real to stand on.</div>
+        <div class="method-point">He mapped Agentic as a <strong>full user workflow</strong> — skill mining, sales, agent creation, iteration cycle — and pushed design to reorganize around how users move, not how teams are structured.</div>
+        <div class="method-point">When the thinking was done, he made it tangible. <strong>Clickable prototypes, real data in mockups, working proofs.</strong> He helped people see the thing before the thing existed.</div>
+        <div class="method-point">He used <strong>AI tools naturally, not performatively.</strong> Claude in the concepting loop. Gemini for automation. Not to look modern. Because it was faster and better.</div>
+        <div class="method-point">He made <strong>ambiguous product spaces navigable.</strong> Agentic had no design patterns. He made some. People built on them.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROVING GROUND ── -->
+<section id="proving" data-chapter="Proving Ground">
+  <div class="pg-section">
+    <div class="pg-inner">
+      <p class="pg-big-line">
+        Before an AI agent talks to a customer,
+        someone has to trust it.
+        <em>Marshall designed the place where that trust could be tested.</em>
+      </p>
+
+      <p class="pg-body-text">
+        <strong>Proving Ground.</strong> The only native AI agent simulation environment in any agentic platform. The thing enterprise customers in healthcare, legal, and financial services won't deploy without. He understood that trust is the product — and that you can't trust what you can't test.
+      </p>
+
+      <p class="pg-body-text">
+        He built it alone. From scratch. In ten months. On a fifty-person task force with no existing design patterns and no map. It's still running his designs right now.
+      </p>
+
+    </div>
+  </div>
+
+  <!-- RECOGNITION -->
+  <div class="recognition">
+    <div class="recognition-inner">
+      <p class="sec-label" style="margin-bottom:32px;">Recognition</p>
+      <div class="awards-row">
+        <div class="award-item">
+          <img src="award-highfive.png" alt="High Five Design Winner">
+          <div>
+            <p class="award-label">Dialpad Recognition</p>
+            <p class="award-name">High Five Design — Winner</p>
+          </div>
+        </div>
+        <div class="award-item">
+          <img src="award-2022.png" alt="Hackathon Winner 2022">
+          <div>
+            <p class="award-label">Internal Hackathon</p>
+            <p class="award-name">Hackathon Winner — 2022</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sticker-carousel">
+    <div class="sticker-track">
+      <img src="stickers/recognize.png" alt=""><img src="stickers/vibe.png" alt=""><img src="stickers/innovation.png" alt=""><img src="stickers/rocket.png" alt=""><img src="stickers/coffee.png" alt=""><img src="stickers/firespotter.png" alt=""><img src="stickers/bitchin.png" alt=""><img src="stickers/dtrt.png" alt=""><img src="stickers/dog_headset.png" alt=""><img src="stickers/phone.png" alt=""><img src="stickers/ktdp.png" alt=""><img src="stickers/deskscene.png" alt=""><img src="stickers/sufficient.png" alt=""><img src="stickers/wifi.png" alt=""><img src="stickers/message.png" alt=""><img src="stickers/plants.png" alt=""><img src="stickers/location.png" alt=""><img src="stickers/dialpad_newlogo.png" alt=""><img src="stickers/clouds.png" alt=""><img src="stickers/phone_plant.png" alt=""><img src="stickers/call_male.png" alt=""><img src="stickers/call_female.png" alt=""><img src="stickers/uberconference.png" alt="">
+      <img src="stickers/recognize.png" alt=""><img src="stickers/vibe.png" alt=""><img src="stickers/innovation.png" alt=""><img src="stickers/rocket.png" alt=""><img src="stickers/coffee.png" alt=""><img src="stickers/firespotter.png" alt=""><img src="stickers/bitchin.png" alt=""><img src="stickers/dtrt.png" alt=""><img src="stickers/dog_headset.png" alt=""><img src="stickers/phone.png" alt=""><img src="stickers/ktdp.png" alt=""><img src="stickers/deskscene.png" alt=""><img src="stickers/sufficient.png" alt=""><img src="stickers/wifi.png" alt=""><img src="stickers/message.png" alt=""><img src="stickers/plants.png" alt=""><img src="stickers/location.png" alt=""><img src="stickers/dialpad_newlogo.png" alt=""><img src="stickers/clouds.png" alt=""><img src="stickers/phone_plant.png" alt=""><img src="stickers/call_male.png" alt=""><img src="stickers/call_female.png" alt=""><img src="stickers/uberconference.png" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ── 3 HERO QUOTES ── -->
+<section id="voices" data-chapter="What People Said">
+
+  <div class="hero-quote">
+    <div class="hq-inner">
+      <p class="hq-text">"So much of what exists today has your magic in it."</p>
+      <p class="hq-name">Silvina Klein</p>
+    </div>
+  </div>
+
+  <div class="hero-quote">
+    <div class="hq-inner">
+      <p class="hq-text">"You improved our product, our design practice, and team culture."</p>
+      <p class="hq-name">Ted Goas</p>
+    </div>
+  </div>
+
+  <div class="hero-quote">
+    <div class="hq-inner">
+      <p class="hq-text">"The fellowship will forever miss you."</p>
+      <p class="hq-name">Pablo Martel — who got the LOTR reference immediately</p>
+    </div>
+  </div>
+
+  <!-- PHOTO BREAK -->
+  <div class="photo-break"></div>
+
+  <!-- QUOTE WALL -->
+  <div class="quote-wall">
+    <div class="sec-wrap">
+      <p class="sec-label">And there's more</p>
+      <div class="voice-grid">
+        <div class="voice"><p class="v-text">"You ARE BRILLIANT and an awesome human being."</p><p class="v-name">Sofia Andrade</p></div>
+        <div class="voice"><p class="v-text">"You've accomplished so much. Thank you for being a great dude in general. Tiger King."</p><p class="v-name">Joshua Hynes</p></div>
+        <div class="voice"><p class="v-text">"Thank you for being one of the first people that made me feel welcome at Dialpad."</p><p class="v-name">Paolo Duarte</p></div>
+        <div class="voice"><p class="v-text">"You consistently brought craft that quietly raised the bar for everyone around you."</p><p class="v-name">Lau Jasnis</p></div>
+        <div class="voice"><p class="v-text">"Both through your design guidance and your human support — I learned so much."</p><p class="v-name">Maite Esandi</p></div>
+        <div class="voice"><p class="v-text">"An awesome designer and an even more awesome human being."</p><p class="v-name">Tami Paluch</p></div>
+        <div class="voice"><p class="v-text">"Sad isn't a strong enough word. Will miss everything about you."</p><p class="v-name">Francis Rupert</p></div>
+        <div class="voice"><p class="v-text">"I always wished I had the chance to work more closely with you."</p><p class="v-name">Domie Sharpin</p></div>
+        <div class="voice"><p class="v-text">"Thanks for being such an uplifting presence around here."</p><p class="v-name">Josh Everhart</p></div>
+        <div class="voice"><p class="v-text">"Big loss for us. It was awesome working with you, man."</p><p class="v-name">Joao de Noronha</p></div>
+        <div class="voice"><p class="v-text">"Keep rocking. A great designer, professional, and person."</p><p class="v-name">Romina Ideses</p></div>
+        <div class="voice"><p class="v-text">"I always felt you had such an interesting perspective."</p><p class="v-name">Maru Perez Villanueva</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUNNY GRIEF -->
+  <div class="funny-section">
+    <div class="funny-inner">
+      <p class="funny-intro">And then there were these.</p>
+      <div class="funny-quote">
+        <p class="fq-text">"You'll always be our Marshmallow."</p>
+        <p class="fq-name">Aykut Durmayaz — who meant every word</p>
+      </div>
+      <div class="funny-quote">
+        <p class="fq-text">"I'll listen to some doom metal in your honor. Cheers, wizard man."</p>
+        <p class="fq-name">Bradley Hawkins</p>
+      </div>
+      <div class="funny-quote">
+        <p class="fq-text">"One of the greatest, kindest, silliest geese I've ever met."</p>
+        <p class="fq-name">Shannon Ashley</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── AMIT'S REJECTION ── -->
+<div style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--paper2); padding: 96px 48px; text-align: center;">
+  <div style="max-width: 680px; margin: 0 auto;">
+    <p style="font-family:'Lora',serif; font-size:16px; font-style:italic; color:var(--muted); margin-bottom:48px; letter-spacing:0.5px;">
+      And then there are those who just cannot let you go.
+    </p>
+    <p style="font-family:'Caveat',cursive; font-size:clamp(32px,5vw,58px); font-weight:600; color:var(--ink); line-height:1.35; margin-bottom:32px;">
+      "I've already rejected your resignation.<br>You try resigning again in 10 years."
+    </p>
+    <p style="font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--muted);">
+      Amit Ayre &nbsp;·&nbsp; the one who filed the paperwork
+    </p>
+  </div>
+</div>
+
+<!-- ── PERSONAL ── -->
+<section id="person" data-chapter="Beyond Work">
+  <div class="personal-section">
+    <div class="sec-wrap">
+      <p class="sec-label">Beyond the work</p>
+
+      <p class="personal-intro">Of course, work was only one version of Marshall.</p>
+
+      <div class="personal-photo">
+        <img src="m3.jpg" alt="Marshall Norman">
+      </div>
+
+      <p style="font-family:'Lora',serif; font-size:19px; font-style:italic; color:var(--mid); line-height:1.8; margin-bottom:24px;">
+        He's been in a band since 2010. <strong style="font-style:normal;">Me and Mountains</strong> — Dayton, Ohio. "Smooth American Beer Rock." He plays guitar. He also designed their album artwork. He draws original comics on Saturday mornings. He's learning Norwegian. He's learning wood carving. He plays Dungeons and Dragons, which is why Bradley's "wizard man" lands harder than it looks.
+      </p>
+
+      <!-- TREE FROG BEAT -->
+      <div class="tree-frog">
+        <span class="frog-line">He saved a tree frog from birds.</span>
+        <span class="frog-line quiet">Raised it above his head.</span>
+        <span class="frog-line quiet">Spoke gently to it.</span>
+        <span class="frog-line">Got peed directly in the eye.</span>
+        <span class="frog-line quiet">Posted all three parts of the story.</span>
+        <span class="frog-line quiet">Went to bed.</span>
+        <span class="frog-punch">That's Marshall.</span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-row">
+          <p class="detail-label">Band</p>
+          <p class="detail-val"><a href="https://meandmountains.bandcamp.com" target="_blank">meandmountains.bandcamp.com</a></p>
+        </div>
+        <div class="detail-row">
+          <p class="detail-label">Reads</p>
+          <p class="detail-val">Tolkien — all of it &nbsp; Dune &nbsp; Southern Reach &nbsp; The Once and Future King</p>
+        </div>
+        <div class="detail-row">
+          <p class="detail-label">Jams</p>
+          <p class="detail-val">Baroness &nbsp; Glassjaw &nbsp; Elliott Smith &nbsp; The Mars Volta &nbsp; Wilco &nbsp; Sparklehorse &nbsp; Cursive &nbsp; Mew</p>
+        </div>
+        <div class="detail-row">
+          <p class="detail-label">Kryptonite</p>
+          <p class="detail-val">Coconut &nbsp; Messiness &nbsp; LinkedIn &nbsp; Bon Iver</p>
+        </div>
+        <div class="detail-row">
+          <p class="detail-label">Working on</p>
+          <p class="detail-val">Norwegian &nbsp; Wood carving &nbsp; Digital drawing</p>
+        </div>
+        <div class="detail-row">
+          <p class="detail-label">INFJ / Enneagram 8</p>
+          <p class="detail-val">Dayton, Ohio. Superpower: eating rice crispy treats by the tray.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOMORROW ── -->
+<div class="tomorrow-section">
+  <div class="tomorrow-inner">
+
+    <div class="tmr-block">
+      <span class="tmr-line head">Tomorrow<br>will be weird.</span>
+    </div>
+
+    <div class="tmr-block">
+      <span class="tmr-line">There will be a messy problem.</span>
+      <span class="tmr-line">The kind with no clear owner, no pattern, no obvious shape.</span>
+    </div>
+
+    <div class="tmr-block pause-before">
+      <span class="tmr-line">And for a second, someone will think:</span>
+      <span class="tmr-line strong">"We should ask Marshall."</span>
+    </div>
+
+    <div class="tmr-block pause-before pause-after">
+      <span class="tmr-line remember">Then they'll remember.</span>
+    </div>
+
+    <div class="tmr-block">
+      <span class="tmr-line">That is the part we are not ready for.</span>
+    </div>
+
+    <div class="tmr-block">
+      <span class="tmr-line">Not the title changing.</span>
+      <span class="tmr-line">Not the Dialpad messages going quiet.</span>
+      <span class="tmr-line">Not the calendar freeing up.</span>
+    </div>
+
+    <div class="tmr-block">
+      <span class="tmr-line">It is the small missing reflex.</span>
+      <span class="tmr-line">The person you expect to be there because, for five years, he was.</span>
+    </div>
+
+    <div class="tmr-block">
+      <span class="tmr-line">He was there when the work was unclear.</span>
+      <span class="tmr-line">He was there when the demo needed to make sense.</span>
+      <span class="tmr-line">He was there when the prototype had to become real.</span>
+      <span class="tmr-line">He was there when the team needed someone calm, strange, sharp, generous, and allergic to LinkedIn.</span>
+    </div>
+
+    <div class="tmr-block">
+      <span class="tmr-line">So yes, we are happy for him.</span>
+      <span class="tmr-line closer">But we are not going to pretend this does not suck.</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── FINAL LETTER ── -->
+<section id="goodbye" data-chapter="Goodbye">
+  <div class="final-letter">
+    <div class="letter-inner">
+      <span class="letter-line dim">Marshall,</span>
+      <span class="letter-line gap"></span>
+      <span class="letter-line">You made the work better.</span>
+      <span class="letter-line">You made the team better.</span>
+      <span class="letter-line gap">You made the weird days more survivable.</span>
+      <span class="letter-line gap"></span>
+      <span class="letter-line dim">You leave behind more than files.</span>
+      <span class="letter-line">You leave behind taste.</span>
+      <span class="letter-line">You leave behind patterns.</span>
+      <span class="letter-line">You leave behind people who learned from you.</span>
+      <span class="letter-line dim">You leave behind a team that is going to miss you more than we can make professional.</span>
+      <span class="letter-line final">Go do something<br>great. <em>You always do.</em></span>
+      <span class="letter-line gap"></span>
+      <span class="letter-line strong" style="font-size:clamp(22px,3vw,32px); margin-top:16px;">We'll miss you like hell.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SIGNATURES ── -->
+<div style="background: var(--paper);">
+  <div class="sigs-section">
+    <p class="sigs-with-love">With love,</p>
+    <div class="sig-names">
+      <span class="sig">Amit Ayre</span><span class="sig">Joshua Hynes</span><span class="sig">Ted Goas</span><span class="sig">Shannon Ashley</span><span class="sig">Paolo Duarte</span><span class="sig">Sofia Andrade</span><span class="sig">Pablo Martel</span><span class="sig">Bradley Hawkins</span><span class="sig">Aykut Durmayaz</span><span class="sig">Maite Esandi</span><span class="sig">Silvina Klein</span><span class="sig">Lau Jasnis</span><span class="sig">Francis Rupert</span><span class="sig">Tami Paluch</span><span class="sig">Ani Cordani</span><span class="sig">Josh Everhart</span><span class="sig">Romina Ideses</span><span class="sig">Domie Sharpin</span><span class="sig">Joao de Noronha</span><span class="sig">Maru Perez Villanueva</span><span class="sig">Guilla Colombres-Garmendia</span><span class="sig">Austen Ezzell</span><span class="sig">Zach Allott</span><span class="sig">Max Humberstone</span><span class="sig">Wyn Merchant</span><span class="sig">Agustina Salas</span><span class="sig">Mercedes Macias</span><span class="sig">Paulo Reis</span><span class="sig">Sol Noriega</span><span class="sig">Magali Morales</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUIET FOOTER ── -->
+<div style="padding: 48px 48px 56px; text-align: center; background: var(--paper); border-top: 1px solid var(--border);">
+  <div style="max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 500; color: rgba(24,16,8,0.28); letter-spacing: 0.5px;">
+    <span>Threads / IG &nbsp;<a href="https://www.threads.com/@marshalldean" target="_blank" style="color:rgba(24,16,8,0.38); text-decoration:none;">@marshalldean</a></span>
+    <span><a href="https://marshallnorman.com" target="_blank" style="color:rgba(24,16,8,0.38); text-decoration:none;">marshallnorman.com</a></span>
+    <span><a href="https://meandmountains.bandcamp.com" target="_blank" style="color:rgba(24,16,8,0.38); text-decoration:none;">meandmountains.bandcamp.com</a></span>
+    <span><a href="mailto:marshalldeannorman@gmail.com" style="color:rgba(24,16,8,0.38); text-decoration:none;">marshalldeannorman@gmail.com</a></span>
+    <span>WhatsApp &nbsp;+1 937 479 1701</span>
+    <span style="margin-top: 14px; letter-spacing: 3px; text-transform: uppercase; font-size: 9px;">Dialpad Design &nbsp;·&nbsp; June 4, 2026 &nbsp;·&nbsp; Dayton, Ohio</span>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ── Cover entrance ───────────────────────────────────
+  const coverAnims = [
+    ['.cover-anim-1', 0.1],
+    ['.cover-anim-2', 0.3],
+    ['.cover-anim-3', 0.55],
+  ];
+
+  coverAnims.forEach(([sel, delay]) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.8s ease ${delay}s, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s`;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }));
+  });
+
+  // ── Scroll reveal setup ──────────────────────────────
+  const revealEls = document.querySelectorAll([
+    '.bridge p',
+    '.sec-label',
+    '.era',
+    '.method-head', '.method-lead', '.method-point',
+    '.pg-big-line', '.pg-body-text',
+    '.award-item',
+    '.hq-inner',
+    '.voice',
+    '.funny-quote',
+    '.personal-intro',
+    '.frog-line', '.frog-punch',
+    '.detail-row',
+    '.letter-line',
+    '.contacts',
+    '.stamp',
+    '.sigs-with-love',
+  ].join(', '));
+
+  // Tomorrow section — fade only, no movement, each block is its own beat
+  const tmrBlocks = document.querySelectorAll('.tmr-block');
+  tmrBlocks.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.9s ease';
+  });
+  const tmrObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.style.opacity = '1';
+      tmrObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -80px 0px' });
+  tmrBlocks.forEach(el => tmrObs.observe(el));
+
+  revealEls.forEach(el => {
+    if (el.closest('.cover')) return;
+    const isBig = el.classList.contains('pg-big-line') || el.classList.contains('frog-punch') || el.classList.contains('letter-line');
+    el.style.opacity = '0';
+    el.style.transform = isBig ? 'translateY(20px)' : 'translateY(24px)';
+    el.style.transition = 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)';
+  });
+
+  // ── Intersection observer ─────────────────────────────
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+
+      // Calculate stagger from parent
+      let delay = 0;
+      const parent = el.parentElement;
+      const staggerSelectors = ['.voice-grid', '.pg-numbers', '.awards-row', '.method-right', '.details-grid', '.funny-inner', '.letter-inner', '.tree-frog'];
+      if (parent && staggerSelectors.some(s => parent.matches(s))) {
+        const siblings = Array.from(parent.children);
+        const idx = siblings.indexOf(el);
+        delay = Math.min(idx, 12) * 60;
+      }
+
+      setTimeout(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, delay);
+
+      io.unobserve(el);
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => {
+    if (!el.closest('.cover')) io.observe(el);
+  });
+
+  // ── Fade progress nav during emotional final sections ─
+  const nav = document.querySelector('.progress-nav');
+  if (nav) {
+    const emotionalStart = document.querySelector('.tomorrow-section');
+    if (emotionalStart) {
+      const navFadeObs = new IntersectionObserver(entries => {
+        nav.style.transition = 'opacity 0.8s ease';
+        nav.style.opacity = entries[0].isIntersecting ? '0.08' : '1';
+      }, { threshold: 0.05 });
+      navFadeObs.observe(emotionalStart);
+    }
+  }
+
+  // ── Signature wave ────────────────────────────────────
+  const sigContainer = document.querySelector('.sig-names');
+  if (sigContainer) {
+    const sigs = sigContainer.querySelectorAll('.sig');
+    sigs.forEach(s => {
+      s.style.opacity = '0';
+      s.style.transform = 'translateY(12px)';
+      s.style.transition = 'opacity 0.5s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+    });
+    const sigObs = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      sigs.forEach((s, i) => setTimeout(() => {
+        s.style.opacity = '1';
+        s.style.transform = 'translateY(0)';
+      }, i * 26));
+      sigObs.unobserve(sigContainer);
+    }, { threshold: 0.1 });
+    sigObs.observe(sigContainer);
+  }
+
+  // ── Progress nav ──────────────────────────────────────
+  // Uses a narrow rootMargin band near the top of the viewport so the
+  // active chapter updates as soon as a new section's heading crosses it,
+  // regardless of how tall the previous section is.
+  const chapters = document.querySelectorAll('[data-chapter]');
+  const navItems = document.querySelectorAll('.pn-item');
+
+  const chapterObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, {
+    rootMargin: '-12% 0px -82% 0px',
+    threshold: 0
+  });
+
+  chapters.forEach(c => chapterObs.observe(c));
+
+});
+</script>
+</body>
+</html>

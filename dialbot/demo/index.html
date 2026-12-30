@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Watch Dial Bot in real meeting recordings and explore sixteen illustrative product moments.">
+  <title>Dial Bot demo | Real meetings and 16 moments</title>
+  <link rel="icon" href="../assets/dialpad-icon-tile-gradient.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./demo.css?v=de8a6600">
+  <script src="./film-player.js?v=67e8207c" defer></script>
+  <script src="./moments.js?v=d9204561" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Dialpad, Home"><img src="../assets/dialpad-logo.svg" alt=""></a>
+    <nav aria-label="Site navigation">
+      <a href="../index.html">Home</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="./" aria-current="page">Demo</a>
+      <a href="../team.html">Team</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero page-wrap" aria-labelledby="page-title">
+      <p class="eyebrow">Dial Bot demo</p>
+      <h1 id="page-title">Dial Bot in real meetings</h1>
+      <div class="real-film-slot" id="film-stage">
+        <video id="real-film" class="real-film" controls playsinline preload="metadata" tabindex="0" poster="./assets/real-meeting-film-poster.jpg?v=f7acdbb1" aria-label="Real Dial Bot meeting film">
+          <source src="./assets/real-meeting-film.mp4?v=4d199250" type="video/mp4">
+          Your browser does not support video playback. <a href="./assets/real-meeting-film.mp4?v=4d199250">Open the film file</a>.
+        </video>
+        <button class="film-play" id="film-play" type="button" aria-controls="real-film" aria-label="Watch real meeting demo"><span class="film-play-icon" aria-hidden="true"></span><span class="film-play-label">Watch real meeting demo</span></button>
+      </div>
+    </section>
+
+    <section class="moments page-wrap" id="moments" aria-labelledby="moments-title">
+      <div class="section-heading">
+        <p class="eyebrow">Explore the experience</p>
+        <h2 id="moments-title">Jump to a moment.</h2>
+        <p>Choose a moment to watch its own clip. These are illustrative visualizations of the intended experience, separate from the real meeting film above.</p>
+      </div>
+      <div class="moment-layout">
+        <nav class="moment-list" aria-label="Meeting moments">
+          <ol id="moment-list" hidden></ol>
+          <p id="moment-list-status" role="status">Loading the moments.</p>
+        </nav>
+        <section class="moment-viewer" id="moment-viewer" aria-labelledby="active-title">
+          <div class="moment-media">
+            <div class="moment-idle" id="moment-idle"><span>Choose a moment to play its clip</span></div>
+            <video id="moment-video" controls playsinline preload="metadata" hidden aria-label="Selected meeting moment">
+              Your browser does not support video playback.
+            </video>
+          </div>
+          <div class="moment-detail">
+            <p class="moment-kicker" id="active-number">Individual moment</p>
+            <h3 id="active-title">One moment at a time.</h3>
+            <p class="moment-summary" id="active-summary">The clip and its context will appear here when you choose a moment on the left.</p>
+            <ul class="moment-points" id="active-points" hidden></ul>
+            <p class="moment-error" id="moment-error" role="alert" hidden></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <details class="demo-setup page-wrap">
+      <summary><span>Try Dial Bot in a beta meeting</span><span class="demo-setup-type">Internal local setup</span></summary>
+      <div class="demo-setup-body">
+        <p>This is a local, nonproduction test. Start from the <code>hackathon/dial-bot-connections</code> branch of Firespotter and work in its <code>uc_client/</code> directory. You also need approved npm access, Chrome, the trusted local development certificate, and a beta account that can host a meeting. Spoken requests also need Voice AI transcription enabled with everyone’s consent.</p>
+        <div class="demo-setup-grid">
+          <div>
+            <h3>Set it up manually</h3>
+            <ol>
+              <li>From <code>uc_client/</code>, run <code>npm ci</code> and complete the approved local certificate setup.</li>
+              <li>Create an owner-only <code>~/.dialbot/dialbot.env</code> file outside the repository and a fresh pairing file. Both files must be mode <code>0600</code>. Add these settings to the environment file, replacing the placeholders with approved values:<pre><code>DIALBOT_BRAIN_MODEL=&lt;approved-model-name&gt;
+DIALBOT_OPENAI_API_KEY=&lt;project-scoped-server-key&gt;
+DIALBOT_LOCAL_SECRET_FILE=$HOME/.dialbot/host-pairing-secret
+DIALBOT_GUEST_LOCAL_BUNDLE=1</code></pre>Load the same pairing-file path in both processes.</li>
+              <li>Load that environment file in two terminals. Start the local client with <code>npm run dev</code> in one and the launcher with <code>node scripts/dialbot-local/server.mjs</code> in the other. Use the port requested by your beta page.</li>
+              <li>Start a beta meeting. In Host Controls, choose <strong>Dial Bot → Invite</strong>. Try “Hey Dialbot” or send a private chat message. Use <strong>Remove</strong> when finished.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>With Claude Code</h3>
+            <p>Open the same checkout and ask Claude Code to walk through <code>uc_client/scripts/dialbot-local/DEMO.md</code> and the launcher <code>README.md</code>. Keep keys and the pairing value in local owner-only files or the approved secret manager, never in the chat, browser URL, or repository. Review the commands before running them.</p>
+            <h3>Before you test</h3>
+            <p>A natural voice needs the approved voice configuration; without it, the launcher may use a test voice. This audited build is meeting-only. Personal Jira, Glean, and Calendar account connections are not enabled here; check the current internal guide for any separately approved branch.</p>
+          </div>
+        </div>
+        <p class="demo-setup-help"><strong>If it does not connect:</strong> Check that the local client and launcher loaded the same pairing-file path. If the guest asks for a name, verify <code>DIALBOT_GUEST_LOCAL_BUNDLE=1</code> and the local client port. If speech does not wake the Bot, check Voice AI transcription and the wake phrase. If the browser blocks the local bundle or WebSocket, use an approved preview instead of bypassing the block. Live spoken answers and voice quality still need to be checked in a real room.</p>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

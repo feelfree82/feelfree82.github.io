@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0d0e" />
+    <meta name="description" content="Mission Control is a Codex skill for seeing the specialist agents working in your chat." />
+    <title>Mission Control — a skill for seeing your agent team</title>
+    <link rel="stylesheet" href="./styles.css?v=20261118-simple-roster-r11" />
+    <script defer src="./app.js?v=20261118-simple-roster-r13"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Mission Control</h1>
+        <p class="hero-copy">A Codex skill that shows the agents working in your chat. See their assignments, current state, and latest update in one place.</p>
+      </section>
+
+      <section class="commands" aria-label="Install and use the skill">
+        <div class="command-card" id="install">
+          <div class="card-heading">
+            <h2>Install the skill</h2>
+            <span>Codex on macOS</span>
+          </div>
+          <div class="command-line" data-command-row>
+            <span class="prompt-mark" aria-hidden="true">$</span>
+            <code id="install-command" data-command="npx skills@latest add https://github.com/feelfree82/feelfree82.github.io/tree/main/mission-control/skills/mission-control --skill mission-control -g -a codex">npx skills@latest add https://github.com/feelfree82/feelfree82.github.io/tree/main/mission-control/skills/mission-control --skill mission-control -g -a codex</code>
+            <button class="copy-button" type="button" data-copy="install-command" aria-label="Copy install command">Copy install</button>
+          </div>
+          <p class="command-note">Run in a terminal, then invoke the skill in Codex to open your own dashboard.</p>
+          <p class="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="command-card">
+          <div class="card-heading">
+            <h2>Invoke with</h2>
+            <span>After installation</span>
+          </div>
+          <div class="command-line">
+            <span class="prompt-mark" aria-hidden="true">&gt;</span>
+            <code id="invoke-command" data-command="$mission-control">$mission-control</code>
+            <button class="copy-button" type="button" data-copy="invoke-command" aria-label="Copy Codex invocation">Copy invoke</button>
+          </div>
+          <p class="command-note">Ask Codex to open your dashboard. It uses your own session records.</p>
+          <p class="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="showcase" aria-labelledby="showcase-title">
+        <div class="roster-visual">
+          <div class="roster-heading">
+            <h2 id="showcase-title">Agents at work</h2>
+            <span class="roster-live"><span aria-hidden="true"></span>Session view</span>
+          </div>
+          <div class="roster-table-scroll">
+            <table class="illustration-table" aria-label="Illustrative agent roster">
+              <thead><tr><th>Agent</th><th>Assignment</th><th>State</th><th>Updated</th></tr></thead>
+              <tbody>
+                <tr><td>Nora</td><td><strong>Review onboarding flow</strong><small>Find confusing steps in the first run.</small></td><td><span class="state working">Working</span></td><td>2 min ago</td></tr>
+                <tr><td>Eli</td><td><strong>Trace an API failure</strong><small>Pinpoint the cause and propose a fix.</small></td><td><span class="state working">Working</span></td><td>4 min ago</td></tr>
+                <tr><td>Mina</td><td><strong>Audit accessibility</strong><small>Check keyboard focus and labels.</small></td><td><span class="state working">Working</span></td><td>6 min ago</td></tr>
+                <tr><td>Owen</td><td><strong>Compare design patterns</strong><small>Bring back useful options and tradeoffs.</small></td><td><span class="state complete">Completed</span></td><td>12 min ago</td></tr>
+                <tr><td>Tess</td><td><strong>Run release checks</strong><small>Verify the build and report failures.</small></td><td><span class="state complete">Completed</span></td><td>18 min ago</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="explanation" aria-label="Using Mission Control">
+        <p>Once Codex delegates work, type <code>$mission-control</code>. It opens a private dashboard on your Mac with each agent's assignment and state, updated as they work.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">Made by <a href="https://epd-team.apps.dialpadhq.com/raw/amit.ayre@dialpad.com">Amit Ayre</a></footer>
+    <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Workloop is project management and QA for builders. It turns one shared plan into a live view of work, code activity, and test results." />
+  <title>Workloop — Project management and QA for builders</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css?v=workloop-clarity-1" />
+  <script src="./site.js?v=workloop-clarity-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Workloop, back to top"><span class="wordmark-symbol" aria-hidden="true">✳</span> Workloop</a>
+    <nav aria-label="Main navigation"><a href="#loop">How it works</a><a href="#contributor-flow">Contributor flow</a><a href="#real-projects">Projects</a></nav>
+    <a class="header-external" href="#install">Get started <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="page-width">
+      <div class="hero-intro">
+        <h1 id="hero-title">Project management<span>that updates with code.</span></h1>
+        <div class="hero-side">
+          <p>Workloop turns one shared plan into a live view of tasks, owners, blockers, decisions, and QA results. For a connected repository, mapped pushes can update progress and record checks automatically.</p>
+          <div class="hero-actions">
+            <a class="hero-action" href="./projects.html?project=dialbot">Explore project snapshots <span aria-hidden="true">↗</span></a>
+            <a class="text-action" href="#contributor-flow">See the new contributor flow <span aria-hidden="true">↗</span></a>
+            <a class="text-action" href="https://workloop-hackathon-amit.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the private Workloop app for invited users (opens in a new tab)">Private app · invited users <span aria-hidden="true">↗</span></a>
+            <p id="hero-copy-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="preview-wrap" id="preview">
+        <div class="preview-topline"><span>ONE VIEW FOR THE WORK AND ITS PROOF</span><span>ILLUSTRATIVE EXAMPLE</span></div>
+        <div class="plan-preview" aria-label="Illustrative Workloop project plan">
+          <aside class="preview-rail">
+            <div class="preview-identity">Plan<span>✳</span></div>
+            <div class="preview-nav"><span class="active">01 &nbsp; Intent</span><span>02 &nbsp; Work</span><span>03 &nbsp; Decisions</span><span>04 &nbsp; Proof</span></div>
+            <p>EXAMPLE PROJECT<br /><strong>First-run experience</strong></p>
+          </aside>
+          <div class="preview-sheet">
+            <div class="sheet-meta"><span>PROJECT PLAN / REVISION 03</span><span>ILLUSTRATIVE</span></div>
+            <h2>Welcome, without the work.</h2>
+            <p class="sheet-goal">Help a new teammate understand the first step and finish setup with confidence.</p>
+            <div class="sheet-body">
+              <div class="sheet-work">
+                <div class="sheet-subhead"><span>WORK IN MOTION</span><span>2 ITEMS</span></div>
+                <div class="task-row"><div><span class="task-number">01</span><strong>Make the welcome moment clear</strong><small>Owner: Experience</small></div><span class="task-status">Working</span></div>
+                <div class="task-row"><div><span class="task-number">02</span><strong>Check the first run with a teammate</strong><small>Owner: Research</small></div><span class="task-status waiting">Next</span></div>
+                <div class="sheet-subhead decision-head"><span>DECISION</span><span>17 NOV</span></div>
+                <p class="decision">Keep the first step optional. Let people move on and return when they need it.</p>
+              </div>
+              <div class="sheet-proof">
+                <div class="sheet-subhead"><span>LATEST ACTIVITY</span><span>↗</span></div>
+                <div class="activity"><i></i><div><strong>Code activity recorded</strong><p>The welcome screen changed. Task 01 remains Working.</p><small>From the working branch</small></div></div>
+                <div class="activity"><i></i><div><strong>QA after the push</strong><p>2 passed · 1 not run. Next: try the welcome with a teammate.</p><small>Mapped checks + live proof</small></div></div>
+                <p class="proof-rule">A commit can show progress.<br />A person decides when it is Done.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-caption"><span>Tasks, decisions, code activity, QA, and next proof together. Open the projects for real work.</span><div><a href="#real-projects">See real projects ↗</a><a href="./agent-setup.md">Setup guide ↗</a></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="real-projects page-width" id="real-projects" aria-labelledby="real-projects-title">
+      <div class="real-projects-heading">
+        <h2 id="real-projects-title">See the actual work.</h2>
+        <p>Our pod used Workloop to build Dial Bot and Workloop itself. Open either project for its saved tasks, owners, decisions, activity, and QA results. Check the snapshot date before treating it as current.</p>
+      </div>
+      <div class="real-project-cards" aria-label="Public project snapshots">
+        <a class="real-project-card" href="./projects.html?project=dialbot">
+          <span class="real-card-top"><span>01 / DIAL BOT</span><span aria-hidden="true">↗</span></span>
+          <strong>Dial Bot</strong>
+          <span class="real-card-description">The meeting companion, built in the open by this pod.</span>
+          <span class="real-card-bottom"><span data-project-count="dialbot">Loading project snapshot…</span><span>Explore work</span></span>
+        </a>
+        <a class="real-project-card" href="./projects.html?project=workloop">
+          <span class="real-card-top"><span>02 / WORKLOOP</span><span aria-hidden="true">↗</span></span>
+          <strong>Workloop</strong>
+          <span class="real-card-description">The tool this pod made to carry the plan and proof.</span>
+          <span class="real-card-bottom"><span data-project-count="workloop">Loading project snapshot…</span><span>Explore work</span></span>
+        </a>
+      </div>
+      <p class="real-projects-foot" id="real-projects-freshness" role="status">Selected public fields from our real project handoff. Loading the latest published snapshot…</p>
+    </section>
+
+    <section class="workloop-story" id="loop" aria-labelledby="loop-title">
+      <div class="page-width">
+        <div class="story-intro">
+          <h2 id="loop-title">Made for a pod<br />that <span>builds together.</span></h2>
+          <div class="story-copy"><p>Give the team one plan. Workloop keeps code activity and QA results beside the work, so the next builder can pick up with context.</p></div>
+        </div>
+        <ol class="loop-steps">
+          <li><span class="loop-number">01 / PLAN</span><h3>Define the work once.</h3><p>Keep tasks, owners, blockers, decisions, and the next proof in one shared Markdown plan.</p></li>
+          <li><span class="loop-number">02 / PUSH</span><h3>Let code show progress.</h3><p>A push to the watched branch links matching changes to tasks and can move open work to Working.</p></li>
+          <li><span class="loop-number">03 / CHECK</span><h3>See the QA proof.</h3><p>Mapped checks run after the push. Pass, fail, and not run are visible in the project view.</p></li>
+        </ol>
+        <div class="story-end"><span>People decide when work is Done.</span><a href="#install">Set it up in your project <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="contributor-flow page-width" id="contributor-flow" aria-labelledby="contributor-flow-title">
+      <div class="contributor-flow-heading"><span class="flow-eyebrow">THE CURRENT WORKLOOP PILOT</span><h2 id="contributor-flow-title">One install. Then keep working.</h2><p>This is the intended contributor journey. The first test used Amit's account; the next test pairs him with Josh after both project memberships are verified.</p></div>
+      <ol class="contributor-steps">
+        <li><span>01 / INSTALL</span><h3>Use your coding agent.</h3><p>Install Virtual PM Contributor in Codex or Claude Code. No separate pod picker or publishing login for contributors.</p></li>
+        <li><span>02 / WORK</span><h3>Work as usual.</h3><p>Code and plan changes carry source links. Project association and identity are checked; anything unclear is held for review.</p></li>
+        <li><span>03 / CHECK</span><h3>Keep proof beside progress.</h3><p>Mapped code can show Working. QA shows pass, fail, or not run. People decide when work is Done.</p></li>
+        <li><span>04 / SHARE</span><h3>Use one verified record.</h3><p>A guarded project worker should keep the Confluence home and permitted pod and personal updates current from checked evidence.</p></li>
+      </ol>
+      <div class="contributor-flow-status"><strong>Pilot status</strong><p>The plan is in the private Workloop app. The contributor skill installs in Codex and Claude Code; a signed-in first-use check found the project bound to Amit's repository. A real mapped code change passed GitHub Actions and appeared in Workloop as In progress with its commit link. Josh's access and second-person journey have not yet been verified. Automatic personal attribution, Owners-backed routing, and unattended Confluence and update-page maintenance still need verification.</p></div>
+    </section>
+
+    <section class="setup" id="install" aria-labelledby="install-title">
+      <div class="page-width">
+        <div class="setup-heading"><h2 id="install-title">One skill for<br /><span>contributors.</span></h2><p>Start with the same Virtual PM Contributor skill in Codex or Claude Code. The trusted publishing worker uses the separate AdaCities skill.</p></div>
+        <div class="setup-list">
+          <article class="setup-item">
+            <div><span class="setup-number">01 / CONTRIBUTOR</span><h3>Install once in your agent.</h3><p>The skill collects source-linked project evidence and builds a local pod and personal preview. It does not give every teammate publishing access.</p></div>
+            <div class="setup-control"><a href="./contributor-setup.html">Read contributor setup →</a></div>
+            <details><summary>See the install commands</summary><p>Codex: npx skills@latest add feelfree82/feelfree82.github.io --skill virtual-pm-contributor -g -a codex<br />Claude Code: npx skills@latest add feelfree82/feelfree82.github.io --skill virtual-pm-contributor -g -a claude-code</p></details>
+          </article>
+          <article class="setup-item">
+            <div><span class="setup-number">02 / EXISTING WORKLOOP</span><h3>Keep the current plan and checks.</h3><p>Teams with the branch-push Workloop setup can retain its living plan and QA workflows while the new contributor flow is tested.</p></div>
+            <div class="setup-control"><a href="./agent-setup.md">Existing setup guide →</a><a href="./qa-setup.md">QA setup guide →</a></div>
+          </article>
+        </div>
+        <p class="setup-truth">The one-install journey is still in pilot. The skill can find a signed-in member project from the current repository without manual pod selection, and the mapped Actions observation passed. Owners membership and authorship require separate checks; shared updates are not triggered by installation alone.</p>
+      </div>
+    </section>
+
+    <section class="origin page-width" id="origin" aria-labelledby="origin-title">
+      <div class="origin-grid"><h2 id="origin-title">Made in the middle<br />of <span>making.</span></h2><div><p>We needed this while building Dial Bot. So we made a way for the plan and its proof to move with the people doing the work.</p><div class="origin-links"><a href="https://feelfree82.github.io/dialbot/">See Dial Bot <span aria-hidden="true">↗</span></a><a href="https://feelfree82.github.io/tap/">See Tap <span aria-hidden="true">↗</span></a></div></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="page-width"><span class="maker-credit">Workloop · Made on hackathon day one by <a href="https://epd-team.apps.dialpadhq.com/profile/amit.ayre@dialpad.com" target="_blank" rel="noopener noreferrer" aria-label="Amit’s EPD profile (opens in a new tab)">Amit</a>, <a href="https://epd-team.apps.dialpadhq.com/profile/yacine.khraimeche@dialpad.com" target="_blank" rel="noopener noreferrer" aria-label="Yacine Khraimeche’s EPD profile (opens in a new tab)">Yacine</a>, Jimut, and Vishal. Feedback and polish by <a href="https://epd-team.apps.dialpadhq.com/profile/josh.everhart@dialpad.com" target="_blank" rel="noopener noreferrer" aria-label="Joshua Everhart’s EPD profile (opens in a new tab)">Joshua Everhart</a>.</span><div><a href="#install">Get started</a><a href="./contributor-setup.html">Contributor setup</a></div></div></footer>
+</body>
+</html>
