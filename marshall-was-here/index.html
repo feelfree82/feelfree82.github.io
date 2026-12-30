@@ -878,6 +878,11 @@
     }
 
     /* ── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .detail-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .detail-val { min-width: 0; overflow-wrap: anywhere; }
+    }
+
     @media (max-width: 700px) {
       .cover, .bridge, .sec-wrap, .funny-inner, .recognition-inner,
       .pg-section, .final-letter, .close-section, .sigs-section { padding-left: 28px; padding-right: 28px; }
